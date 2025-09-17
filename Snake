@@ -1,0 +1,87 @@
+import turtle
+import random
+
+sc=turtle.Turtle()#score
+sn=turtle.Turtle()#snake
+f=turtle.Turtle()#food
+scr=turtle.Screen()
+scr.bgcolor("black")
+
+sn.up()
+f.up()
+
+score=0
+
+f.shape("circle")
+f.color("red")
+
+sn.shape("square")
+sn.color("green")
+sn.direction=" "
+
+# user define function for snake direction
+def up():
+    sn.direction="up"
+def down():
+    sn.direction="down"
+def right():
+    sn.direction="right"
+def left():
+    sn.direction="left"
+
+# linking the keys
+scr.listen()
+scr.onkey(up,"w")
+scr.onkey(left,"a")
+scr.onkey(down,"s")
+scr.onkey(right,"d")
+
+def move():
+    if sn.direction == "up":
+        y=sn.ycor()
+        sn.sety(y+5)
+    if sn.direction == "down":
+        y=sn.ycor()
+        sn.sety(y-5)
+    if sn.direction == "right":
+        x=sn.xcor()
+        sn.setx(x+5)
+    if sn.direction == "left":
+        x=sn.xcor()
+        sn.setx(x-5)
+
+def check():
+    global score
+    d=sn.distance(f)
+    if d < 15:
+        x=random.randint(-200, 200)
+        y=random.randint(-200, 200)
+        f.goto(x, y)
+        score=score+1 #score += 1
+        print(score)
+        sc.up()
+        sc.goto(-100, 100)
+        sc.down()
+        sc.clear()
+        sc.write(score, font=("arial", 20, "bold"))
+        
+        #snake body grows in size
+
+        new=turtle.Turtle()
+        new.color("red")
+        new.penup()
+        snake.append(new)
+
+snake=[]
+while True:
+    scr.update()
+    move()
+    check()
+    if len(snake) > 0:
+        x=sn.xcor()
+        y=sn.ycor()
+        snake[0].goto(x, y)
+    for i in range(len(snake)-1, 0, -1):
+        x=snake[i-1].xcor()
+        y=snake[i-1].ycor
+        snake[i].goto(x, y)
